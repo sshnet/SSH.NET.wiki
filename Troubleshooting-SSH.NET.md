@@ -55,41 +55,34 @@ The samples here are based on samples posted in [Durgaprasad Gorti's WebLog](htt
 
 The **System.Net.Sockets** namespace has some tracing options, this is how you enable it.
 
-<div style="color:black; background-color:white">
-<pre><span style="color:blue">&lt;?</span><span style="color:#a31515">xml</span> <span style="color:red">version</span><span style="color:blue">=</span><span style="color:black">&quot;</span><span style="color:blue">1.0</span><span style="color:black">&quot;</span> <span style="color:red">encoding</span><span style="color:blue">=</span><span style="color:black">&quot;</span><span style="color:blue">UTF-8</span><span style="color:black">&quot;</span> <span style="color:blue">?&gt;</span>
-<span style="color:blue">&lt;</span><span style="color:#a31515">configuration</span><span style="color:blue">&gt;</span>
-    <span style="color:blue">&lt;</span><span style="color:#a31515">system.diagnostics</span><span style="color:blue">&gt;</span>
-        <span style="color:blue">&lt;</span><span style="color:#a31515">trace</span> <span style="color:red">autoflush</span><span style="color:blue">=</span><span style="color:black">&quot;</span><span style="color:blue">true</span><span style="color:black">&quot;</span> <span style="color:blue">/&gt;</span>
-            <span style="color:blue">&lt;</span><span style="color:#a31515">sources</span><span style="color:blue">&gt;</span>
-                <span style="color:blue">&lt;</span><span style="color:#a31515">source</span> <span style="color:red">name</span><span style="color:blue">=</span><span style="color:black">&quot;</span><span style="color:blue">System.Net.Sockets</span><span style="color:black">&quot;</span> <span style="color:red">maxdatasize</span><span style="color:blue">=</span><span style="color:black">&quot;</span><span style="color:blue">1024</span><span style="color:black">&quot;</span><span style="color:blue">&gt;</span>
-                    <span style="color:blue">&lt;</span><span style="color:#a31515">listeners</span><span style="color:blue">&gt;</span>
-                        <span style="color:blue">&lt;</span><span style="color:#a31515">add</span> <span style="color:red">name</span><span style="color:blue">=</span><span style="color:black">&quot;</span><span style="color:blue">MyTraceFile</span><span style="color:black">&quot;</span><span style="color:blue">/&gt;</span>
-                    <span style="color:blue">&lt;/</span><span style="color:#a31515">listeners</span><span style="color:blue">&gt;</span>
-                <span style="color:blue">&lt;/</span><span style="color:#a31515">source</span><span style="color:blue">&gt;</span>
-                <span style="color:blue">&lt;</span><span style="color:#a31515">source</span> <span style="color:red">name</span><span style="color:blue">=</span><span style="color:black">&quot;</span><span style="color:blue">System.Net</span><span style="color:black">&quot;</span> <span style="color:red">maxdatasize</span><span style="color:blue">=</span><span style="color:black">&quot;</span><span style="color:blue">1024</span><span style="color:black">&quot;</span><span style="color:blue">&gt;</span>
-                    <span style="color:blue">&lt;</span><span style="color:#a31515">listeners</span><span style="color:blue">&gt;</span>
-                        <span style="color:blue">&lt;</span><span style="color:#a31515">add</span> <span style="color:red">name</span><span style="color:blue">=</span><span style="color:black">&quot;</span><span style="color:blue">MyTraceFile</span><span style="color:black">&quot;</span><span style="color:blue">/&gt;</span>
-                    <span style="color:blue">&lt;/</span><span style="color:#a31515">listeners</span><span style="color:blue">&gt;</span>
-                <span style="color:blue">&lt;/</span><span style="color:#a31515">source</span><span style="color:blue">&gt;</span>
-            <span style="color:blue">&lt;/</span><span style="color:#a31515">sources</span><span style="color:blue">&gt;</span>
-
-            <span style="color:blue">&lt;</span><span style="color:#a31515">sharedListeners</span><span style="color:blue">&gt;</span>
-                <span style="color:blue">&lt;</span><span style="color:#a31515">add</span>
-                  <span style="color:red">name</span><span style="color:blue">=</span><span style="color:black">&quot;</span><span style="color:blue">MyTraceFile</span><span style="color:black">&quot;</span>
-                  <span style="color:red">type</span><span style="color:blue">=</span><span style="color:black">&quot;</span><span style="color:blue">System.Diagnostics.TextWriterTraceListener</span><span style="color:black">&quot;</span>
-                  <span style="color:red">initializeData</span><span style="color:blue">=</span><span style="color:black">&quot;</span><span style="color:blue">SshNetTrace.log</span><span style="color:black">&quot;</span>
-                <span style="color:blue">/&gt;</span>
-            <span style="color:blue">&lt;/</span><span style="color:#a31515">sharedListeners</span><span style="color:blue">&gt;</span>
-
-            <span style="color:blue">&lt;</span><span style="color:#a31515">switches</span><span style="color:blue">&gt;</span>
-                <span style="color:blue">&lt;</span><span style="color:#a31515">add</span> <span style="color:red">name</span><span style="color:blue">=</span><span style="color:black">&quot;</span><span style="color:blue">System.Net</span><span style="color:black">&quot;</span> <span style="color:red">value</span><span style="color:blue">=</span><span style="color:black">&quot;</span><span style="color:blue">Verbose</span><span style="color:black">&quot;</span> <span style="color:blue">/&gt;</span>
-                <span style="color:blue">&lt;</span><span style="color:#a31515">add</span> <span style="color:red">name</span><span style="color:blue">=</span><span style="color:black">&quot;</span><span style="color:blue">System.Net.Sockets</span><span style="color:black">&quot;</span> <span style="color:red">value</span><span style="color:blue">=</span><span style="color:black">&quot;</span><span style="color:blue">Info</span><span style="color:black">&quot;</span> <span style="color:blue">/&gt;</span>
-            <span style="color:blue">&lt;/</span><span style="color:#a31515">switches</span><span style="color:blue">&gt;</span>
-
-    <span style="color:blue">&lt;/</span><span style="color:#a31515">system.diagnostics</span><span style="color:blue">&gt;</span>
-<span style="color:blue">&lt;/</span><span style="color:#a31515">configuration</span><span style="color:blue">&gt;</span>
-</pre>
-</div>
-
-
-
+```xml
+<?xml version="1.0" encoding="UTF-8" ?>
+<configuration>
+    <system.diagnostics>
+        <trace autoflush="true" />
+            <sources>
+                <source name="System.Net.Sockets" maxdatasize="1024">
+                    <listeners>
+                        <add name="MyTraceFile"/>
+                    </listeners>
+                </source>
+                <source name="System.Net" maxdatasize="1024">
+                    <listeners>
+                        <add name="MyTraceFile"/>
+                    </listeners>
+                </source>
+            </sources>
+            <sharedListeners>
+                <add
+                  name="MyTraceFile"
+                  type="System.Diagnostics.TextWriterTraceListener"
+                  initializeData="SshNetTrace.log"
+                />
+            </sharedListeners>
+            <switches>
+                <add name="System.Net" value="Verbose" />
+                <add name="System.Net.Sockets" value="Info" />
+            </switches>
+    </system.diagnostics>
+</configuration>
+```
