@@ -1,23 +1,26 @@
 Symbol                           | net35 | net40 | netstandard1.3 | sl4 | sl5 | uap10 | wp8 | wp71 | 
 :------------------------------- | :---: | :---: | :------------: | :-: | :-: | :---: | :-: | :--: |
-FEATURE_BINARY_SERIALIZATION     | x     | x     | x
-FEATURE_DIAGNOSTICS_TRACESOURCE  | 
-FEATURE_RNG_CSP                  | 
-FEATURE_RNG_CREATE               | 
-FEATURE_HASH_MD5                 | x    | x      |                |     |     |
-FEATURE_HASH_SHA1_CREATE         | x    | x      | x              |     |     |
-FEATURE_HASH_SHA1_MANAGED        |      |        |                |     | x   |       | x
-FEATURE_HASH_SHA256_CREATE       |      |        |                |     |     |
-FEATURE_HASH_SHA256_MANAGED      |      |        |                |     | x   |
-FEATURE_HASH_SHA384              |
-FEATURE_HASH_SHA512              |
-FEATURE_HASH_RIPEMD160           |
-FEATURE_HMAC_MD5                 |
-FEATURE_HMAC_SHA1                |
-FEATURE_HMAC_SHA256              |
-FEATURE_HMAC_SHA384              |
-FEATURE_HMAC_SHA512              |
-FEATURE_HMAC_RIPEMD160           |
+FEATURE_BINARY_SERIALIZATION     | x     | x     | x              |     |     |       |     |
+FEATURE_DIAGNOSTICS_TRACESOURCE  |      |        |                |     |     |       |     |
+FEATURE_RNG_CSP                  |      |        | o              |     |     |       |     |
+FEATURE_RNG_CREATE               |      |        | x              |     |     |       |     |
+FEATURE_HASH_MD5                 | x    | x      | x              |     |     |       |     |
+FEATURE_HASH_SHA1_CREATE         | x    | x      | x              |     |     |       |     |
+FEATURE_HASH_SHA1_MANAGED        |      |        | o              |     | x   |       | x   |
+FEATURE_HASH_SHA256_CREATE       | x    | x      | x              |     |     |       |     |
+FEATURE_HASH_SHA256_MANAGED      |      |        | o              |     | x   |       | x   |
+FEATURE_HASH_SHA384_CREATE       | x    | x      | x              |     |     |       |     |
+FEATURE_HASH_SHA384_MANAGED      |      |        | o              |     |     |       |     |
+FEATURE_HASH_SHA512_CREATE       | x    | x      | x              |     |     |       |     |
+FEATURE_HASH_SHA512_MANAGED      |      |        | o              |     |     |       |     |
+FEATURE_HASH_RIPEMD160_CREATE    | x    | x      | o              |     |     |       |     |
+FEATURE_HASH_RIPEMD160_MANAGED   |      |        | o              |     |     |       |     |
+FEATURE_HMAC_MD5                 | x    | x      | x              |     |     |       | o   |
+FEATURE_HMAC_SHA1                | x    | x      | x              |     | x   |       | x   |
+FEATURE_HMAC_SHA256              | x    | x      | x              |     | x   |       | x   |
+FEATURE_HMAC_SHA384              | x    | x      | x              |     |     |       | o   |
+FEATURE_HMAC_SHA512              | x    | x      | x              |     |     |       | o   |
+FEATURE_HMAC_RIPEMD160           | x    | x      | o              |     |     |       | o   |
 FEATURE_THREAD_SLEEP             | 
 FEATURE_THREAD_TAP               | 
 FEATURE_THREAD_THREADPOOL        | 
