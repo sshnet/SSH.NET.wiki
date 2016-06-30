@@ -1,12 +1,14 @@
-Symbol                           | net35 | net40 | sl4 | sl5 | uap10 | wp8 | wp71 | netstandard1.3
-:------------------------------- | :---: | :---: | :-: | :-: | :---: | :-: | :--: | :------------:
-FEATURE_BINARY_SERIALIZATION     | 
+Symbol                           | net35 | net40 | netstandard1.3 | sl4 | sl5 | uap10 | wp8 | wp71 | 
+:------------------------------- | :---: | :---: | :------------: | :-: | :-: | :---: | :-: | :--: |
+FEATURE_BINARY_SERIALIZATION     | x     | x     | x
 FEATURE_DIAGNOSTICS_TRACESOURCE  | 
 FEATURE_RNG_CSP                  | 
 FEATURE_RNG_CREATE               | 
-FEATURE_HASH_MD5                 |
-FEATURE_HASH_SHA1                |
-FEATURE_HASH_SHA256              |
+FEATURE_HASH_MD5                 | x    | x      |                |     |     |
+FEATURE_HASH_SHA1_CREATE         | x    | x      | x              |     |     |
+FEATURE_HASH_SHA1_MANAGED        |      |        |                |     | x   |       | x
+FEATURE_HASH_SHA256_CREATE       |      |        |                |     |     |
+FEATURE_HASH_SHA256_MANAGED      |      |        |                |     | x   |
 FEATURE_HASH_SHA384              |
 FEATURE_HASH_SHA512              |
 FEATURE_HASH_RIPEMD160           |
