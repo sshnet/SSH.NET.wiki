@@ -36,7 +36,7 @@ FEATURE_SOCKET_APM                   | x     | x     | o              |     | o 
 FEATURE_SOCKET_SYNC                  | x     | x     | x              |     | o   | o     | o   |
 FEATURE_SOCKET_POLL                  | x     | x     | x              |     | o   | o     | o   |
 
-## Name resolution
+### Name resolution
 
 Symbol                               | net35 | net40 | netstandard1.3 | sl4 | sl5 | uap10 | wp8 | wp71 | 
 :----------------------------------- | :---: | :---: | :------------: | :-: | :-: | :---: | :-: | :--: |
@@ -46,7 +46,7 @@ FEATURE_DNS_SYNC                     | x     | x     | o              |     | o 
 FEATURE_DEVICEINFORMATION_APM        | o     | o     | o              |     | o   | o     | x   |
 FEATURE_DATAGRAMSOCKET               | o     | o     | o              |     | o   | x     | o   |
 
-## Reflection
+### Reflection
 
 Symbol                               | net35 | net40 | netstandard1.3 | sl4 | sl5 | uap10 | wp8 | wp71 | 
 :----------------------------------- | :---: | :---: | :------------: | :-: | :-: | :---: | :-: | :--: |
