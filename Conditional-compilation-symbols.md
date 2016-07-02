@@ -34,8 +34,9 @@ FEATURE_SOCKET_EAP               | x     | x     | x              |     | x   | 
 FEATURE_SOCKET_APM               | x     | x     | o              |     | o   | o     | o   |
 FEATURE_SOCKET_SYNC              | x     | x     | x              |     | o   | o     | o   |
 FEATURE_SOCKET_POLL              | x     | x     | x              |     | o   | o     | o   |
-FEATURE_DNS_TAP                  |       |       |                |     |     |       |     |
-FEATURE_DNS_EAP                  |       |       |                |     |     |       |     |
-FEATURE_DNS_APM                  |       |       |                |     |     |       |     |
-FEATURE_DNS_SYNC                 |       |       |                |     |     |       |     |
+FEATURE_DNS_TAP                  | o     | o     | x              |     | o   | o     | o   |
+FEATURE_DNS_APM                  | x     | x     | o              |     | o   | o     | o   |
+FEATURE_DNS_SYNC                 | x     | x     | o              |     | o   | o     | o   |
+FEATURE_DEVICEINFORMATION_APM    | o     | o     | o              |     | o   | o     | x   |
+FEATURE_DATAGRAMSOCKET           | o     | o     | o              |     | o   | x     | o   |
 FEATURE_REFLECTION_TYPEINFO      |       |       |                |     |     |       |     |
