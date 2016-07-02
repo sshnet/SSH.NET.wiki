@@ -1,6 +1,6 @@
 Symbol                           | net35 | net40 | netstandard1.3 | sl4 | sl5 | uap10 | wp8 | wp71 | 
 :------------------------------- | :---: | :---: | :------------: | :-: | :-: | :---: | :-: | :--: |
-FEATURE_ENCODING_ASCII           | x     | x     | o              |     | o   | x     | o   |
+FEATURE_ENCODING_ASCII           | x     | x     | x              |     | o   | x     | o   |
 FEATURE_BINARY_SERIALIZATION     | x     | x     | x              |     | o   | o     | o   |
 FEATURE_DIAGNOSTICS_TRACESOURCE  | x     | x     | x              |     | o   | o     | o   |
 FEATURE_RNG_CSP                  | o     | o     | o              |     | x   | o     | x   |
