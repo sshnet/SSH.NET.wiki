@@ -29,9 +29,9 @@ FEATURE_MEMORYSTREAM_GETBUFFER   | x     | x     | o              |     | x   | 
 FEATURE_MEMORYSTREAM_TRYGETBUFFER| o     | o     | x              |     | o   | x     | o   |
 FEATURE_STREAM_TAP               | o     | o     | x              |     | o   | x     | x   |
 FEATURE_STREAM_APM               | x     | x     | o              |     | x   | o     | o   |
-FEATURE_SOCKET_TAP               | o     | o     | o              |     | o   | o     | o   |
-FEATURE_SOCKET_EAP               |       |       |                |     |     | x     |     |
-FEATURE_SOCKET_APM               |       |       |                |     |     |       |     |
+FEATURE_SOCKET_TAP               | o     | o     | x              |     | o   | o     | o   |
+FEATURE_SOCKET_EAP               | x     | x     | x              |     | x   | x     | x   |
+FEATURE_SOCKET_APM               | x     | x     | o              |     | o   | o     | o   |
 FEATURE_SOCKET_SYNC              | x     | x     | x              |     | o   | o     | o   |
 FEATURE_SOCKET_POLL              | x     | x     | x              |     | o   | o     | o   |
 FEATURE_DNS_TAP                  |       |       |                |     |     |       |     |
