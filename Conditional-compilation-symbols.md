@@ -1,9 +1,3 @@
-Symbol                               | net35 | net40 | netstandard1.3 | sl4 | sl5 | uap10 | wp8 | wp71 | 
-:----------------------------------- | :---: | :---: | :------------: | :-: | :-: | :---: | :-: | :--: |
-FEATURE_ENCODING_ASCII               | x     | x     | x              |     | o   | x     | o   |
-FEATURE_BINARY_SERIALIZATION         | x     | x     | o              |     | o   | o     | o   |
-FEATURE_DIAGNOSTICS_TRACESOURCE      | x     | x     | x              |     | o   | o     | o   |
-
 ### Crypto
 
 Symbol                               | net35 | net40 | netstandard1.3 | sl4 | sl5 | uap10 | wp8 | wp71 | 
@@ -61,8 +55,14 @@ FEATURE_DNS_SYNC                     | x     | x     | o              |     | o 
 FEATURE_DEVICEINFORMATION_APM        | o     | o     | o              |     | o   | o     | x   |
 FEATURE_DATAGRAMSOCKET               | o     | o     | o              |     | o   | x     | o   |
 
-### Reflection
+**Remarks:**
+Name resolution is not supported on **Silverlight 4** and **5**.
+
+### Other
 
 Symbol                               | net35 | net40 | netstandard1.3 | sl4 | sl5 | uap10 | wp8 | wp71 | 
 :----------------------------------- | :---: | :---: | :------------: | :-: | :-: | :---: | :-: | :--: |
+FEATURE_ENCODING_ASCII               | x     | x     | x              |     | o   | x     | o   |
+FEATURE_BINARY_SERIALIZATION         | x     | x     | o              |     | o   | o     | o   |
+FEATURE_DIAGNOSTICS_TRACESOURCE      | x     | x     | x              |     | o   | o     | o   |
 FEATURE_REFLECTION_TYPEINFO          |       |       |                |     |     |       |     |
