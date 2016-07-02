@@ -22,19 +22,18 @@ FEATURE_HMAC_SHA256              | x     | x     | x              |     | x   | 
 FEATURE_HMAC_SHA384              | x     | x     | x              |     | o   | o     | o   |
 FEATURE_HMAC_SHA512              | x     | x     | x              |     | o   | o     | o   |
 FEATURE_HMAC_RIPEMD160           | x     | x     | o              |     | o   | o     | o   |
-FEATURE_THREAD_SLEEP             |       |       |                |     |     |       |     |
-FEATURE_THREAD_TAP               |       |       |                |     |     |       |     |
-FEATURE_THREAD_THREADPOOL        |       |       |                |     |     |       |     |
-FEATURE_MEMORYSTREAM_GETBUFFER   |       |       |                |     |     |       |     |
-FEATURE_MEMORYSTREAM_TRYGETBUFFER|       |       |                |     |     |       |     |
-FEATURE_STREAM_TAP               |       |       |                |     |     |       |     |
-FEATURE_STREAM_APM               |       |       |                |     |     |       |     |
-FEATURE_STREAM_SYNC              |       |       |                |     |     |       |     |
+FEATURE_THREAD_SLEEP             | x     | x     | x              |     | x   | o     | x   |
+FEATURE_THREAD_TAP               | o     | o     | o              |     | o   | x     | o   |
+FEATURE_THREAD_THREADPOOL        | x     | x     | x              |     | x   | o     | x   |
+FEATURE_MEMORYSTREAM_GETBUFFER   | x     | x     | o              |     | x   | o     | x   |
+FEATURE_MEMORYSTREAM_TRYGETBUFFER| o     | o     | x              |     | o   | x     | o   |
+FEATURE_STREAM_TAP               | o     | o     | x              |     | o   | x     | x   |
+FEATURE_STREAM_APM               | x     | x     | o              |     | x   | o     | o   |
 FEATURE_SOCKET_TAP               |       |       |                |     |     |       |     |
 FEATURE_SOCKET_EAP               |       |       |                |     |     |       |     |
 FEATURE_SOCKET_APM               |       |       |                |     |     |       |     |
-FEATURE_SOCKET_SYNC              |       |       |                |     |     |       |     |
-FEATURE_SOCKET_POLL              |       |       |                |     |     |       |     |
+FEATURE_SOCKET_SYNC              | x     | x     | x              |     | o   | o     | o   |
+FEATURE_SOCKET_POLL              | x     | x     | x              |     | o   | o     | o   |
 FEATURE_DNS_TAP                  |       |       |                |     |     |       |     |
 FEATURE_DNS_EAP                  |       |       |                |     |     |       |     |
 FEATURE_DNS_APM                  |       |       |                |     |     |       |     |
