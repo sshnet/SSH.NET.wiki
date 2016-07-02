@@ -63,7 +63,7 @@ Name resolution is not supported on **Silverlight 4** and **5**.
 Symbol                               | net35 | net40 | netstandard1.3 | sl4 | sl5 | uap10 | wp8 | wp71 | 
 :----------------------------------- | :---: | :---: | :------------: | :-: | :-: | :---: | :-: | :--: |
 FEATURE_ENCODING_ASCII               | x     | x     | x              | o   | o   | x     | o   | o
-FEATURE_REGEX_COMPILE                | x     | x     | x              | o   | o   |       | x   | x
+FEATURE_REGEX_COMPILE                | x     | x     | x              | o   | o   | x     | x   | x
 FEATURE_BINARY_SERIALIZATION         | x     | x     | o              | o   | o   | o     | o   | o
 FEATURE_DIAGNOSTICS_TRACESOURCE      | x     | x     | x              | o   | o   | o     | o   | o
-FEATURE_REFLECTION_TYPEINFO          |       |       |                |     |     |       |     |
+FEATURE_REFLECTION_TYPEINFO          | o     | o     | x              | o   | o   | x     | o   | o
