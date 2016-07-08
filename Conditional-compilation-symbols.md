@@ -37,11 +37,6 @@ Symbol                               | net35 | net40 | netstandard1.3 | sl4 | sl
 FEATURE_DIRECTORYINFO_ENUMERATEFILES | o     | x     | x              | x   | x   | x     | o   | o
 FEATURE_MEMORYSTREAM_GETBUFFER       | x     | x     | o              | x   | x   | o     | x   | x
 FEATURE_MEMORYSTREAM_TRYGETBUFFER    | o     | o     | x              | o   | o   | x     | o   | o
-FEATURE_SOCKET_TAP                   | o     | o     | x              | o   | o   | o     | o   | o
-FEATURE_SOCKET_EAP                   | x     | x     | x              | x   | x   | x     | x   | x
-FEATURE_SOCKET_APM                   | x     | x     | o              | o   | o   | o     | o   | o
-FEATURE_SOCKET_SYNC                  | x     | x     | x              | o   | o   | o     | o   | o
-FEATURE_SOCKET_POLL                  | x     | x     | x              | o   | o   | o     | o   | o
 FEATURE_STREAM_TAP                   | o     | o     | x              | o   | o   | x     | x   | o
 FEATURE_STREAM_APM                   | x     | x     | o              | x   | x   | o     | x   | x
 
@@ -57,6 +52,16 @@ FEATURE_DATAGRAMSOCKET               | o     | o     | o              | o   | o 
 
 **Remarks:**
 Name resolution is not supported on **Silverlight 4** and **5**.
+
+### Networking
+
+Symbol                               | net35 | net40 | netstandard1.3 | sl4 | sl5 | uap10 | wp8 | wp71 | 
+:----------------------------------- | :---: | :---: | :------------: | :-: | :-: | :---: | :-: | :--: |
+FEATURE_SOCKET_TAP                   | o     | o     | x              | o   | o   | o     | o   | o
+FEATURE_SOCKET_EAP                   | x     | x     | x              | x   | x   | x     | x   | x
+FEATURE_SOCKET_APM                   | x     | x     | o              | o   | o   | o     | o   | o
+FEATURE_SOCKET_SYNC                  | x     | x     | x              | o   | o   | o     | o   | o
+FEATURE_SOCKET_POLL                  | x     | x     | x              | o   | o   | o     | o   | o
 
 ### Other
 
