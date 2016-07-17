@@ -26,6 +26,7 @@ FEATURE_HMAC_RIPEMD160               | x     | x     | o              | o   | o 
 
 Symbol                               | net35 | net40 | netstandard1.3 | sl4 | sl5 | uap10 | wp8 | wp71 | 
 :----------------------------------- | :---: | :---: | :------------: | :-: | :-: | :---: | :-: | :--: |
+FEATURE_THREAD_COUNTDOWNEVENT        | o     | x     | x              | o   | o   | x     | x   | o
 FEATURE_THREAD_SLEEP                 | x     | x     | x              | x   | x   | o     | x   | x
 FEATURE_THREAD_TAP                   | o     | o     | o              | o   | o   | x     | o   | o
 FEATURE_THREAD_THREADPOOL            | x     | x     | x              | x   | x   | o     | x   | x
