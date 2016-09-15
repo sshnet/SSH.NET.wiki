@@ -6,6 +6,7 @@ FEATURE_ENCODING_ASCII               | [Encoding.ASCII](https://msdn.microsoft.c
 FEATURE_BINARY_SERIALIZATION         | Binary serialization is supported.
 FEATURE_DIAGNOSTICS_TRACESOURCE      | [TraceSource](https://msdn.microsoft.com/en-us/library/system.diagnostics.tracesource.aspx) is available
 FEATURE_DIRECTORYINFO_ENUMERATEFILES | [DirectoryInfo.EnumerationFiles(string)](https://msdn.microsoft.com/en-us/library/dd413343(v=vs.110).aspx) is available
+FEATURE_DYNAMIC_TYPE                 | [Dynamic](https://msdn.microsoft.com/en-us/library/dd264736.aspx) type is supported
 FEATURE_RNG_CSP                      | RandomNumberGenerator can be created using default ctor of RNGCryptoServiceProvider
 FEATURE_RNG_CREATE                   | RandomNumberGenerator can be created using static Create method on RandomNumberGenerator
 FEATURE_HASH_MD5                     |
@@ -123,4 +124,5 @@ FEATURE_ENCODING_ASCII               | x     | x     | x              | o   | o 
 FEATURE_REGEX_COMPILE                | x     | x     | x              | o   | o   | x     | x   | x    |
 FEATURE_BINARY_SERIALIZATION         | x     | x     | o              | o   | o   | o     | o   | o    |
 FEATURE_DIAGNOSTICS_TRACESOURCE      | x     | x     | x              | o   | o   | o     | o   | o    |
+FEATURE_DYNAMIC_TYPE                 | x     | x     | x              |     | x   | x     |     |      |
 FEATURE_REFLECTION_TYPEINFO          | o     | o     | x              | o   | o   | x     | o   | o    |
