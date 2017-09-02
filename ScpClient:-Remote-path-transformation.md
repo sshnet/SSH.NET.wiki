@@ -97,10 +97,10 @@ public class Program
 }
 ```
 
-Since we've configured **ScpClient** to use the **Escape** transformation, the space in the **/home/sshnet/file 123** path
+Since we've configured **ScpClient** to use the **Escape** transformation, the space in the `/home/sshnet/file 123` path
 will automatically be escaped with a backspace.
 
-The actual path that is passed to the **scp** command on the remote host is therefore **/home/sshnet/file\\ 123**.
+The actual path that is passed to the **scp** command on the remote host is therefore `/home/sshnet/file\\ 123`.
 
 # Custom path transformation
 
