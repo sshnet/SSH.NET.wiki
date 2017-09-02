@@ -1,6 +1,6 @@
 # Problem statement
 
-By default, **SSH.NET** applies a simple quoting mechanism for remote paths in **ScpClient**. More precisely, any remote path is enclosed in double quotes before it is passed to the **scp** command on the remote host. We'll refer to this as the double-quoting mechanism.
+By default, **SSH.NET** applies a simple quoting mechanism for remote paths in **ScpClient**. More precisely, any remote path is enclosed in double quotes before it is passed to the **scp** command on the remote host.
 
 This mechanism does not work on all types of SCP server.
 
