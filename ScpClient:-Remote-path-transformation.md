@@ -1,3 +1,5 @@
+# Problem statement
+
 By default, **SSH.NET** applies a simple quoting mechanism for remote paths in **ScpClient**. More precisely, any remote path is enclosed in double quotes before it is passed to the **scp** command on the remote host. We'll refer to this as the double-quoting mechanism.
 
 This mechanism does not work on all types of SCP server.
@@ -18,6 +20,8 @@ A quoting mechanism that works fine - or is even required - for a given remote h
 
 **Example:**
 > To pass an exclamation mark as a literal value to an SCP server that is based on C shell, the exclamation mark must be escaped with a backslash ('!' -> '\\!').  To pass that same character to a non-shell based server escaping MUST NOT be applied. If - for a non-shell based server - the exclamation mark were to be escaped with a backslash, then the literal value of this backslash would be passed to the IO layer and you would end up having '\\!' in your file or directory path.
+
+# Solution
 
 As of version 2016.1.0-beta3, the quoting mechanism that **ScpClient** applies to remote paths can be modified using a newly introduced **RemotePathTransformation** property:
 
@@ -62,7 +66,7 @@ using (var client = new ScpClient("HOST", 22, "USER", "PWD"))
 
     Performs no transformation to the path.
 
-    **Recommended when the remote host is an embedded device, or when remote paths will never contain any [metacharacters](#metacharacters).**
+    **This is the recommended transformation when the remote host is an embedded device, or when remote paths are guaranteed to contain any [metacharacters](#metacharacters).**
 
 A transformation is applied to remote paths that are specified in the following methods of **ScpClient*:
 
