@@ -23,7 +23,7 @@ A quoting mechanism that works fine - or is even required - for a given remote h
 
 # Solution
 
-As of version 2016.1.0-beta3, the quoting mechanism that **ScpClient** applies to remote paths can be modified using a newly introduced **RemotePathTransformation** property:
+As of version **2016.1.0-beta3**, the quoting mechanism that **ScpClient** applies to remote paths can be modified using a newly introduced **RemotePathTransformation** property:
 
 ```cs
 using (var client = new ScpClient("HOST", 22, "USER", "PWD"))
@@ -33,6 +33,13 @@ using (var client = new ScpClient("HOST", 22, "USER", "PWD"))
     ...
 }
 ```
+
+Such a transformation is applied to remote paths that are specified in any of the following methods of **ScpClient*:
+
+* void Upload(Stream source, string path)
+* void Download(string filename, Stream destination)
+* void Upload(FileInfo fileInfo, string path)
+* void Upload(DirectoryInfo directoryInfo, string path)
 
 **SSH.NET** comes with the following path transformations that are exposed through the **RemotePathTransformation** class (in **Renci.SshNet**):
 
@@ -67,13 +74,6 @@ using (var client = new ScpClient("HOST", 22, "USER", "PWD"))
     Performs no transformation to the path.
 
     **This is the recommended transformation when the remote host is an embedded device, or when remote paths are guaranteed to contain any [metacharacters](#metacharacters).**
-
-A transformation is applied to remote paths that are specified in the following methods of **ScpClient*:
-
-* void Upload(Stream source, string path)
-* void Download(string filename, Stream destination)
-* void Upload(FileInfo fileInfo, string path)
-* void Upload(DirectoryInfo directoryInfo, string path)
 
 **Example:**
 ```cs
