@@ -156,27 +156,27 @@ public class Program
 
 The following characters have a special meaning in Bourne and/or C shell:
 
-    * \# (hash)
-    * &amp; (ampersand)
-    * \* (asterisk)
-    * ? (question mark)
-    * [ and ] (square brackets)
-    * ( and ) (parentheses)
-    * = (equals sign)
-    * | (pipe)
-    * ^ (circumflex)
-    * ; (semicolon)
-    * \< (less than sign)
-    * \> (greater than sign)
-    * ` (backtick)
-    * $ (dollar sign)
-    * " (double quote)
-    * ' (single quote)
-    * \ (backslash)
-    * space
-    * tab
-    * newline
-    * ! (exclamation mark)
-    * { and } (curly brackets)
-    * ~ (tilde)
+* \# (hash)
+* &amp; (ampersand)
+* \* (asterisk)
+* ? (question mark)
+* [ and ] (square brackets)
+* ( and ) (parentheses)
+* = (equals sign)
+* | (pipe)
+* ^ (circumflex)
+* ; (semicolon)
+* \< (less than sign)
+* \> (greater than sign)
+* ` (backtick)
+* $ (dollar sign)
+* " (double quote)
+* ' (single quote)
+* \ (backslash)
+* space
+* tab
+* newline
+* ! (exclamation mark)
+* { and } (curly brackets)
+* ~ (tilde)
 
