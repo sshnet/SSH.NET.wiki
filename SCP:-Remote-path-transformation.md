@@ -55,7 +55,7 @@ using (var client = new ScpClient("HOST", 22, "USER", "PWD"))
     
   * Escape
 
-    Escapes [metacharacters](#Metacharacters) with a backslash.
+    Escapes [metacharacters](#metacharacters) with a backslash.
 
   * None
 
