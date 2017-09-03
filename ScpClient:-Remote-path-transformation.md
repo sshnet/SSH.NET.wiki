@@ -81,7 +81,7 @@ public class Program
     {
         using (var client = new ScpClient("HOST", 22, "USER", "PWD"))
         {
-            client.RemotePathTransformation = RemotePathTransformation.Escape;
+            client.RemotePathTransformation = RemotePathTransformation.ShellQuote;
             client.Connect();
 
             using (var ms = new MemoryStream())
@@ -93,10 +93,10 @@ public class Program
 }
 ```
 
-Since we've configured **ScpClient** to use the **Escape** transformation, the space in the `/home/sshnet/file 123` path
-will automatically be escaped with a backspace.
+Since we've configured **ScpClient** to use the **ShellQuote** transformation, the `/home/sshnet/file 123` path
+will automatically be enclosed in single quotes.
 
-The actual path that is passed to the **scp** command on the remote host is therefore `/home/sshnet/file\ 123`.
+The actual path that is passed to the **scp** command on the remote host is therefore `'/home/sshnet/file 123'`.
 
 # Custom path transformation
 
@@ -176,3 +176,4 @@ The following characters have a special meaning in Bourne and/or C shell:
 * { and } (curly brackets)
 * ~ (tilde)
 
+The space (0x20) and horizontal tab (0x09) characters are generally considered as argument separator.
