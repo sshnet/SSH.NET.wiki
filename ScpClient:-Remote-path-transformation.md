@@ -69,7 +69,7 @@ The specified transformation is applied to remote paths that are specified in an
 
     Performs no transformation to the path.
 
-    **This is the recommended transformation when the remote host is an embedded device, or when remote paths are guaranteed not to contain any [metacharacters](#metacharacters).**
+    **This is the recommended transformation when the remote host does not require any quoting to preserve the literal value of [metacharacters](#metacharacters), or when remote paths are guaranteed not to contain such characters.**
 
 **Example:**
 ```cs
