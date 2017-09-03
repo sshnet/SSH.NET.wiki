@@ -28,13 +28,13 @@ As of version **2016.1.0-beta3**, the quoting mechanism that **ScpClient** appli
 ```cs
 using (var client = new ScpClient("HOST", 22, "USER", "PWD"))
 {
-    client.RemotePathTransformation = RemotePathTransformation.Escape;
+    client.RemotePathTransformation = RemotePathTransformation.ShellQuote;
     client.Connect();
     ...
 }
 ```
 
-Such a transformation is applied to remote paths that are specified in any of the following methods of **ScpClient*:
+The specified transformation is applied to remote paths that are specified in any of the following methods of **ScpClient*:
 
 * void Upload(Stream source, string path)
 * void Download(string filename, Stream destination)
@@ -47,7 +47,7 @@ Such a transformation is applied to remote paths that are specified in any of th
 
     Encloses a path in double quotes, and escapes any embedded double quote with a backslash.
 
-    **This is the default.**
+    **This is the default. It works fine with most SCP servers.**
 
   * ShellQuote
 
@@ -63,17 +63,13 @@ Such a transformation is applied to remote paths that are specified in any of th
     All other character are enclosed in single-quotes, and grouped in a single pair of
     single quotes where contiguous.
 
-    **This is the preferred mechanism for shell-based SCP servers.**
+    **This is the preferred mechanism for shell-based SCP servers, which typically means all Unix-like systems.**
     
-  * Escape
-
-    Escapes [metacharacters](#metacharacters) with a backslash.
-
   * None
 
     Performs no transformation to the path.
 
-    **This is the recommended transformation when the remote host is an embedded device, or when remote paths are guaranteed to contain any [metacharacters](#metacharacters).**
+    **This is the recommended transformation when the remote host is an embedded device, or when remote paths are guaranteed not to contain any [metacharacters](#metacharacters).**
 
 **Example:**
 ```cs
