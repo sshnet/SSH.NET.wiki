@@ -47,7 +47,7 @@ The specified transformation is applied to remote paths that are specified in an
 
     Encloses a path in double quotes, and escapes any embedded double quote with a backslash.
 
-    **This is the default. It works fine with most SCP servers.**
+    **This is the default, as it works fine with most SCP servers.**
 
   * ShellQuote
 
