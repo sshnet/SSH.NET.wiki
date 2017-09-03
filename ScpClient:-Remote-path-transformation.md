@@ -98,6 +98,18 @@ will automatically be enclosed in single quotes.
 
 The actual path that is passed to the **scp** command on the remote host is therefore `'/home/sshnet/file 123'`.
 
+The table below shows the effect that the out-of-the-box transformations have on a variety of paths:
+
+Path | ShellQuote | DoubleQuote | None
+:--- | :--------- | :---------- | :---
+/var/log/auth.log | '/var/log/auth.log' | "/var/log/auth.log" | /var/log/auth.log
+/var/mp3/Guns N' Roses | /var/mp3/Guns\\ N\\'\\ Roses | "/var/mp3/Guns N' Roses" | /var/mp3/Guns N' Roses
+/var/garbage!/temp | '/var/garbage'\\!'/temp' | "/var/garbage!/temp" | /var/garbage!/temp
+/var/would be 'kewl'!, not? | '/var/would be '"'"'kewl'"'"\\!', not?' | "/var/would be 'kewl'!, not?'" | /var/would be 'kewl'!, not?
+!ignore! | \\!'ignore'\\! | "!ignore!" | !ignore!
+(zero-length path) | '' | "" | (zero-length path)
+Hello "World" | 'Hello "World"' | "Hello \\"World\\"" | Hello "World"
+
 # Custom path transformation
 
 While the path transformations that are provided out-of-the-box should cover most, if not all, SCP servers, **SSH.NET** allows for a custom path transformation to be plugged in to **ScpClient**.
