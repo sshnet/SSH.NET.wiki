@@ -34,7 +34,7 @@ using (var client = new ScpClient("HOST", 22, "USER", "PWD"))
 }
 ```
 
-The specified transformation is applied to remote paths that are specified in any of the following methods of **ScpClient*:
+The specified transformation is applied to remote paths that are specified in any of the following methods of **ScpClient**:
 
 * void Upload(Stream source, string path)
 * void Download(string filename, Stream destination)
