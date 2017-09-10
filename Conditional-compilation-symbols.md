@@ -30,6 +30,7 @@ FEATURE_THREAD_COUNTDOWNEVENT        |
 FEATURE_THREAD_SLEEP                 | Current thread can be suspended using static Sleep method on Thread class
 FEATURE_THREAD_TAP                   | Task-based Asynchronous Pattern is supported
 FEATURE_THREAD_THREADPOOL            | ThreadPool is supported
+FEATURE_WAITHANDLE_DISPOSE           | [WaitHandle.Dispose()](https://msdn.microsoft.com/en-us/library/system.threading.waithandle.dispose.aspx) is available
 FEATURE_MEMORYSTREAM_GETBUFFER       | [MemoryStream](https://msdn.microsoft.com/en-us/library/system.io.memorystream.aspx) features a [GetBuffer()](https://msdn.microsoft.com/en-us/library/system.io.memorystream.getbuffer.aspx) method which allows access to the byte array from which this stream was created, or the underlying array 
 FEATURE_MEMORYSTREAM_TRYGETBUFFER    | [MemoryStream](https://msdn.microsoft.com/en-us/library/system.io.memorystream.aspx) features a [TryGetBuffer(out ArraySegment<byte>)](https://msdn.microsoft.com/en-us/library/system.io.memorystream.trygetbuffer.aspx) method which allows access to the byte array from which this stream was created, or the underlying array
 FEATURE_STREAM_TAP                   | [Stream](https://msdn.microsoft.com/en-us/library/system.io.stream.aspx) supports Task-based Asynchronous Pattern (TAP)
@@ -40,6 +41,7 @@ FEATURE_SOCKET_APM                   | [Socket](https://msdn.microsoft.com/en-us
 FEATURE_SOCKET_SYNC                  | [Socket](https://msdn.microsoft.com/en-us/library/system.net.sockets.socket.aspx) supports synchronous execution
 FEATURE_SOCKET_POLL                  | [Socket](https://msdn.microsoft.com/en-us/library/system.net.sockets.socket.aspx) features a [Poll(Int32,SelectMode)](https://msdn.microsoft.com/en-us/library/system.net.sockets.socket.poll.aspx) method
 FEATURE_SOCKET_SELECT                | [Socket](https://msdn.microsoft.com/en-us/library/system.net.sockets.socket.aspx) features a [Select(IList,IList,IList,Int32)](https://msdn.microsoft.com/en-us/library/system.net.sockets.socket.select.aspx) method that is reliable
+FEATURE_SOCKET_DISPOSE               | [Socket.Dispose()](https://msdn.microsoft.com/en-us/library/system.net.sockets.socket.dispose.aspx) is available
 FEATURE_DNS_TAP                      | [Dns](https://msdn.microsoft.com/en-us/library/system.net.dns.aspx) supports Task-based Asynchronous Pattern (TAP)
 FEATURE_DNS_APM                      | [Dns](https://msdn.microsoft.com/en-us/library/system.net.dns.aspx) supports Asynchronous Programming Model (APM)
 FEATURE_DNS_SYNC                     | [Dns](https://msdn.microsoft.com/en-us/library/system.net.dns.aspx) supports synchronous execution
@@ -79,7 +81,8 @@ FEATURE_THREAD_COUNTDOWNEVENT        | o     | x     | x              | o   | o 
 FEATURE_THREAD_SLEEP                 | x     | x     | x              | x   | x   | o     | x   | x    |
 FEATURE_THREAD_TAP                   | o     | o     | o              | o   | o   | x     | o   | o    |
 FEATURE_THREAD_THREADPOOL            | x     | x     | x              | x   | x   | o     | x   | x    |
- 
+FEATURE_WAITHANDLE_DISPOSE           | o     | x     | x              | x   | x   | x     | x   | x    |      
+
 ### IO
 
 Symbol                               | net35 | net40 | netstandard1.3 | sl4 | sl5 | uap10 | wp8 | wp71 | 
@@ -114,6 +117,7 @@ FEATURE_SOCKET_SYNC                  | x     | x     | x              | o   | o 
 FEATURE_SOCKET_SETSOCKETOPTION       | x     | x     | x              | o   | o   | x     | o   | o    |
 FEATURE_SOCKET_POLL                  | x     | x     | x              | o   | o   | o     | o   | o    |
 FEATURE_SOCKET_SELECT                | o     | x     | x              | o   | o   | o     | o   | o    |
+FEATURE_SOCKET_DISPOSE               | o     | x     | x              | x   | x   | x     | x   | x    |
 
 **Remarks:**  
 * The **FEATURE_SOCKET_SETSOCKETOPTION** is currently not used.
