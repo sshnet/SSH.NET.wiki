@@ -2,7 +2,7 @@ If you encounter problems using the library, use this page as a reference on how
 
 Please ensure you are using the latest release of **SSH.NET**. If you are already using the latest release, then download and compile the latest source code. Don't forget to update your project(s) reference(s).
 
-#Table of Contents#
+# Table of Contents
 
 1. How to narrow your problem down  
   1. Frequently experienced SSH.NET exceptions  
@@ -16,11 +16,11 @@ Please ensure you are using the latest release of **SSH.NET**. If you are alread
 1. Unsupported remote systems
   1. Watchguard Firewall 
 
-##How to narrow your problem down##
+## How to narrow your problem down
 
 By creating the simplest possible code that reproduce the problem you are having, it will be easier to debug and to pinpoint exactly where and why the problem is happening. So take some time to create code that can reproduce the problem.
 
-###Frequently experienced SSH.NET exceptions###
+### Frequently experienced SSH.NET exceptions
 
 **"Key exchange negotiation failed"**
 
@@ -32,7 +32,7 @@ To find out what kind of algorithms the server supports, you can put a breakpoin
 
 The server is expecting a password/key authentication, but the client is sending a key/password, or an authentication mechanism that is not commonly supported by both client and server.
 
-###System.Net.Socket exceptions###
+### System.Net.Socket exceptions
 
 Sometimes the server doesn't know what to do, and it just closes the connection and you'll get 
 *An existing connection was forcibly closed by the remote host* exception.
@@ -43,7 +43,7 @@ If you get any of the following exception descriptions, it might be a problem on
 * Connection was lost 
 * A request to send or receive data was disallowed because the socket is not connected and (when sending on a datagram socket using a sendto call) no address was supplied  
 
-###.NET TraceSource and TraceListeners###
+### .NET TraceSource and TraceListeners
 
 **SSH.NET** contains some tracing functionality, but at the time of writing, this is very limited.  
 
