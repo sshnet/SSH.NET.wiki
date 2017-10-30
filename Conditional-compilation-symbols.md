@@ -79,7 +79,7 @@ Symbol                               | net35 | net40 | netstandard1.3 | netstand
 :----------------------------------- | :---: | :---: | :------------: | :------------: | :-: | :-: | :---: | :-: | :--: |
 FEATURE_THREAD_COUNTDOWNEVENT        | o     | x     | x              | x              | o   | o   | x     | x   | o    |
 FEATURE_THREAD_SLEEP                 | x     | x     | x              | x              | x   | x   | o     | x   | x    |
-FEATURE_THREAD_TAP                   | o     | o     | o              | o              | o   | o   | x     | o   | o    |
+FEATURE_THREAD_TAP                   | o     | o     | o              | x              | o   | o   | x     | o   | o    |
 FEATURE_THREAD_THREADPOOL            | x     | x     | x              | x              | x   | x   | o     | x   | x    |
 FEATURE_WAITHANDLE_DISPOSE           | o     | x     | x              | x              | x   | x   | x     | x   | x    |
 
