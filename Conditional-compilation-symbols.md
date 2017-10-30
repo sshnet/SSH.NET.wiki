@@ -122,6 +122,13 @@ FEATURE_SOCKET_DISPOSE               | o     | x     | x              | x       
 **Remarks:**  
 * The **FEATURE_SOCKET_SETSOCKETOPTION** is currently not used.
 * The **FEATURE_SOCKET_SELECT** is not set on .NET Framework 3.5 due to the issue described [here](https://support.microsoft.com/kb/2615314).
+* The following symbols are treated as mutually exclusive in the listed order:
+  * FEATURE_SOCKET_SYNC
+  * FEATURE_SOCKET_EAP
+  * FEATURE_SOCKET_APM
+  * FEATURE_SOCKET_TAP
+
+  When, for example, both **FEATURE_SOCKET_SYNC** and **FEATURE_SOCKET_EAP** are defined for a given target framework, then **FEATURE_SOCKET_SYNC** will take precedence.
 
 ### Other
 
