@@ -129,7 +129,6 @@ Symbol                               | net35 | net40 | netstandard1.3 | netstand
 :----------------------------------- | :---: | :---: | :------------: | :------------: | :-: | :-: | :---: | :-: | :--: |
 FEATURE_ENCODING_ASCII               | x     | x     | x              | x              | o   | o   | x     | o   | o    |
 FEATURE_REGEX_COMPILE                | x     | x     | x              | x              | o   | o   | x     | x   | x    |
-FEATURE_BINARY_SERIALIZATION         | x     | x     | o              | ?              | o   | o   | o     | o   | o    |
+FEATURE_BINARY_SERIALIZATION         | x     | x     | o              | o              | o   | o   | o     | o   | o    |
 FEATURE_DIAGNOSTICS_TRACESOURCE      | x     | x     | x              | x              | o   | o   | o     | o   | o    |
-FEATURE_DYNAMIC_TYPE                 | x     | x     | x              | ?              |     | x   | x     |     |      |
-FEATURE_REFLECTION_TYPEINFO          | o     | o     | x              | ?              | o   | o   | x     | o   | o    |
+FEATURE_REFLECTION_TYPEINFO          | o     | o     | x              | o              | o   | o   | x     | o   | o    |
