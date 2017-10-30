@@ -93,18 +93,31 @@ FEATURE_MEMORYSTREAM_TRYGETBUFFER    | o     | o     | x              | ?       
 FEATURE_STREAM_TAP                   | o     | o     | x              | ?              | o   | o   | x     | x   | o    |
 FEATURE_STREAM_APM                   | x     | x     | o              | ?              | x   | x   | o     | x   | x    |
 
+**Remarks:**
+* The following symbols are treated as mutually exclusive in the listed order:
+  * FEATURE_STREAM_TAP
+  * FEATURE_STREAM_APM
+
+  When, for example, both **FEATURE_STREAM_TAP** and **FEATURE_STREAM_APM** are defined for a given target framework, then **FEATURE_STREAM_TAP** will take precedence.
+
 ### Name resolution
 
 Symbol                               | net35 | net40 | netstandard1.3 | netstandard2.0 | sl4 | sl5 | uap10 | wp8 | wp71 | 
 :----------------------------------- | :---: | :---: | :------------: | :------------: | :-: | :-: | :---: | :-: | :--: |
 FEATURE_DNS_TAP                      | o     | o     | x              | x              | o   | o   | o     | o   | o    |
-FEATURE_DNS_APM                      | x     | x     | o              | ?              | o   | o   | o     | o   | o    |
-FEATURE_DNS_SYNC                     | x     | x     | o              | ?              | o   | o   | o     | o   | o    |
-FEATURE_DEVICEINFORMATION_APM        | o     | o     | o              | ?              | o   | o   | o     | x   | x    |
-FEATURE_DATAGRAMSOCKET               | o     | o     | o              | ?              | o   | o   | x     | o   | o    |
+FEATURE_DNS_APM                      | x     | x     | o              | x              | o   | o   | o     | o   | o    |
+FEATURE_DNS_SYNC                     | x     | x     | o              | x              | o   | o   | o     | o   | o    |
+FEATURE_DEVICEINFORMATION_APM        | o     | o     | o              | o              | o   | o   | o     | x   | x    |
+FEATURE_DATAGRAMSOCKET               | o     | o     | o              | o              | o   | o   | x     | o   | o    |
 
 **Remarks:**  
-Name resolution is not supported on **Silverlight 4** and **5**.
+* Name resolution is not supported on **Silverlight 4** and **5**.
+* The following symbols are treated as mutually exclusive in the listed order:
+  * FEATURE_DNS_SYNC
+  * FEATURE_DNS_APM
+  * FEATURE_DNS_TAP
+
+  When, for example, both **FEATURE_DNS_SYNC** and **FEATURE_DNS_APM** are defined for a given target framework, then **FEATURE_DNS_SYNC** will take precedence.
 
 ### Networking
 
@@ -112,14 +125,14 @@ Symbol                               | net35 | net40 | netstandard1.3 | netstand
 :----------------------------------- | :---: | :---: | :------------: | :------------: | :-: | :-: | :---: | :-: | :--: |
 FEATURE_SOCKET_TAP                   | o     | o     | x              | x              | o   | o   | o     | o   | o    |
 FEATURE_SOCKET_EAP                   | x     | x     | x              | x              | x   | x   | x     | x   | x    |
-FEATURE_SOCKET_APM                   | x     | x     | o              | ?              | o   | o   | o     | o   | o    |
+FEATURE_SOCKET_APM                   | x     | x     | o              | x              | o   | o   | o     | o   | o    |
 FEATURE_SOCKET_SYNC                  | x     | x     | x              | x              | o   | o   | o     | o   | o    |
 FEATURE_SOCKET_SETSOCKETOPTION       | x     | x     | x              | x              | o   | o   | x     | o   | o    |
 FEATURE_SOCKET_POLL                  | x     | x     | x              | x              | o   | o   | o     | o   | o    |
 FEATURE_SOCKET_SELECT                | o     | x     | x              | x              | o   | o   | o     | o   | o    |
 FEATURE_SOCKET_DISPOSE               | o     | x     | x              | x              | x   | x   | x     | x   | x    |
 
-**Remarks:**  
+**Remarks:**
 * The **FEATURE_SOCKET_SETSOCKETOPTION** is currently not used.
 * The **FEATURE_SOCKET_SELECT** is not set on .NET Framework 3.5 due to the issue described [here](https://support.microsoft.com/kb/2615314).
 * The following symbols are treated as mutually exclusive in the listed order:
