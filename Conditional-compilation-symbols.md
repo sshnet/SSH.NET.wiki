@@ -88,12 +88,17 @@ FEATURE_WAITHANDLE_DISPOSE           | o     | x     | x              | x       
 Symbol                               | net35 | net40 | netstandard1.3 | netstandard2.0 | sl4 | sl5 | uap10 | wp8 | wp71 | 
 :----------------------------------- | :---: | :---: | :------------: | :------------: | :-: | :-: | :---: | :-: | :--: |
 FEATURE_DIRECTORYINFO_ENUMERATEFILES | o     | x     | x              | x              | x   | x   | x     | o   | o    |
-FEATURE_MEMORYSTREAM_GETBUFFER       | x     | x     | o              | ?              | x   | x   | o     | x   | x    |
-FEATURE_MEMORYSTREAM_TRYGETBUFFER    | o     | o     | x              | ?              | o   | o   | x     | o   | o    |
-FEATURE_STREAM_TAP                   | o     | o     | x              | ?              | o   | o   | x     | x   | o    |
-FEATURE_STREAM_APM                   | x     | x     | o              | ?              | x   | x   | o     | x   | x    |
+FEATURE_MEMORYSTREAM_GETBUFFER       | x     | x     | o              | x              | x   | x   | o     | x   | x    |
+FEATURE_MEMORYSTREAM_TRYGETBUFFER    | o     | o     | x              | x              | o   | o   | x     | o   | o    |
+FEATURE_STREAM_TAP                   | o     | o     | x              | x              | o   | o   | x     | x   | o    |
+FEATURE_STREAM_APM                   | x     | x     | o              | x              | x   | x   | o     | x   | x    |
 
 **Remarks:**
+* The following symbols are treated as mutually exclusive in the listed order:
+  * FEATURE_MEMORYSTREAM_GETBUFFER
+  * FEATURE_MEMORYSTREAM_TRYGETBUFFER
+
+  When, for example, both **FEATURE_MEMORYSTREAM_GETBUFFER** and **FEATURE_MEMORYSTREAM_TRYGETBUFFER** are defined for a given target framework, then **FEATURE_MEMORYSTREAM_GETBUFFER** will take precedence.
 * The following symbols are treated as mutually exclusive in the listed order:
   * FEATURE_STREAM_TAP
   * FEATURE_STREAM_APM
