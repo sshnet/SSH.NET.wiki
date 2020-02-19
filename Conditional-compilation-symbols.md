@@ -57,6 +57,7 @@ Symbol                               | net35 | net40 | netstandard1.3 | netstand
 :----------------------------------- | :---: | :---: | :------------: | :------------: | :-: | :-: | :---: | :-: | :--: |
 FEATURE_RNG_CSP                      | o     | o     | o              | o              | x   | x   | o     | x   | x    |
 FEATURE_RNG_CREATE                   | x     | x     | x              | x              | o   | o   | o     | o   | o    |
+FEATURE_HASHALGORITHM_DISPOSE        | o     | x     | x              | x              | ?   | ?   | ?     | ?   | ?
 FEATURE_HASH_MD5                     | x     | x     | x              | x              | o   | o   | o     | o   | o    |
 FEATURE_HASH_SHA1_CREATE             | x     | x     | x              | x              | o   | o   | o     | o   | o    |
 FEATURE_HASH_SHA1_MANAGED            | o     | o     | o              | o              | x   | x   | o     | x   | x    |
@@ -159,3 +160,4 @@ FEATURE_REGEX_COMPILE                | x     | x     | x              | x       
 FEATURE_BINARY_SERIALIZATION         | x     | x     | o              | o              | o   | o   | o     | o   | o    |
 FEATURE_DIAGNOSTICS_TRACESOURCE      | x     | x     | x              | x              | o   | o   | o     | o   | o    |
 FEATURE_REFLECTION_TYPEINFO          | o     | o     | x              | o              | o   | o   | x     | o   | o    |
+FEATURE_STRINGBUILDER_CLEAR          | o     | x     | x              | x              | ?   | ?   | ?     | ?   | ?    |
