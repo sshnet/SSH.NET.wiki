@@ -9,6 +9,7 @@ FEATURE_DIRECTORYINFO_ENUMERATEFILES | [DirectoryInfo.EnumerationFiles(string)](
 FEATURE_DYNAMIC_TYPE                 | [Dynamic](https://msdn.microsoft.com/en-us/library/dd264736.aspx) type is supported
 FEATURE_RNG_CSP                      | RandomNumberGenerator can be created using default ctor of RNGCryptoServiceProvider
 FEATURE_RNG_CREATE                   | RandomNumberGenerator can be created using static Create method on RandomNumberGenerator
+FEATURE_HASHALGORITHM_DISPOSE        | [HashAlgortihm.Dispose()](https://docs.microsoft.com/en-us/dotnet/api/system.security.cryptography.hashalgorithm.dispose) is available
 FEATURE_HASH_MD5                     |
 FEATURE_HASH_SHA1_CREATE             |
 FEATURE_HASH_SHA1_MANAGED            |
@@ -46,6 +47,7 @@ FEATURE_DNS_TAP                      | [Dns](https://msdn.microsoft.com/en-us/li
 FEATURE_DNS_APM                      | [Dns](https://msdn.microsoft.com/en-us/library/system.net.dns.aspx) supports Asynchronous Programming Model (APM)
 FEATURE_DNS_SYNC                     | [Dns](https://msdn.microsoft.com/en-us/library/system.net.dns.aspx) supports synchronous execution
 FEATURE_REFLECTION_TYPEINFO          | [Type.GetTypeInfo()](https://msdn.microsoft.com/en-us/library/system.reflection.introspectionextensions.gettypeinfo.aspx) extension method is required to get a full reflection object from a given 'Type'
+FEATURE_STRINGBUILDER_CLEAR          | [StringBuilder.Clear()](https://docs.microsoft.com/en-us/dotnet/api/system.text.stringbuilder.clear) is available
 
 Below you find a detailed overview on the target frameworks for which these conditional compilation symbols are defined.
 
