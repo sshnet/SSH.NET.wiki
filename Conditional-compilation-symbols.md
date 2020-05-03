@@ -140,7 +140,9 @@ FEATURE_SOCKET_SELECT                | o     | x     | x              | x       
 FEATURE_SOCKET_DISPOSE               | o     | x     | x              | x              | x   | x   | x     | x   | x    |
 
 **Remarks:**
-* The **FEATURE_SOCKET_SELECT** is not set on .NET Framework 3.5 due to the issue described [here](https://support.microsoft.com/kb/2615314).
+* **FEATURE_SOCKET_POLL** is preferred over **FEATURE_SOCKET_SELECT** due to issues in:
+   * .NET Framework **3.5** (https://support.microsoft.com/kb/2615314)
+   * .NET Core up to **3.x** (https://github.com/dotnet/runtime/issues/26957)
 * The following symbols are treated as mutually exclusive in the listed order:
   * FEATURE_SOCKET_SYNC
   * FEATURE_SOCKET_EAP
