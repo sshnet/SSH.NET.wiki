@@ -135,13 +135,11 @@ FEATURE_SOCKET_TAP                   | o     | o     | x              | x       
 FEATURE_SOCKET_EAP                   | x     | x     | x              | x              | x   | x   | x     | x   | x    |
 FEATURE_SOCKET_APM                   | x     | x     | o              | x              | o   | o   | o     | o   | o    |
 FEATURE_SOCKET_SYNC                  | x     | x     | x              | x              | o   | o   | o     | o   | o    |
-FEATURE_SOCKET_SETSOCKETOPTION       | x     | x     | x              | x              | o   | o   | x     | o   | o    |
 FEATURE_SOCKET_POLL                  | x     | x     | x              | x              | o   | o   | o     | o   | o    |
 FEATURE_SOCKET_SELECT                | o     | x     | x              | x              | o   | o   | o     | o   | o    |
 FEATURE_SOCKET_DISPOSE               | o     | x     | x              | x              | x   | x   | x     | x   | x    |
 
 **Remarks:**
-* The **FEATURE_SOCKET_SETSOCKETOPTION** is currently not used.
 * The **FEATURE_SOCKET_SELECT** is not set on .NET Framework 3.5 due to the issue described [here](https://support.microsoft.com/kb/2615314).
 * The following symbols are treated as mutually exclusive in the listed order:
   * FEATURE_SOCKET_SYNC
