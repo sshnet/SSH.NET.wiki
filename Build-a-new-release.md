@@ -2,14 +2,16 @@
 
 For **SSH.NET** we're always building our releases from the **master** branch, hence the following steps need to be taken to prepare this branch:
 
-1. Ensure any commits that are part of the scope of the release, are merged from the **develop** branch to the **master** branch.
+1. Ensure any commits, that are part of the scope of the release, are merged from the **develop** branch to the **master** branch.
 2. Switch to the **master** branch.
-3. Update the following custom attributes in **src/Renci.SshNet/Properties**:
+3. Make sure you have no local changes.
+4. Pull any changes from **remote**.
+5. Update the following custom attributes in **src/Renci.SshNet/Properties**:
    * AssemblyCopyright
    * AssemblyVersion
    * AssemblyFileVersion
    * AssemblyInformationalVersion
-3. Commit and push changes to **master** branch.
+6. Commit and push changes to **master** branch.
 
 ### Build classic TFM support
 
