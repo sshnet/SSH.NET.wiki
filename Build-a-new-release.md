@@ -26,3 +26,14 @@ For **SSH.NET** we're always building our releases from the **master** branch, h
 > msbuild /p:ReleaseVersion=\<version\> /t:CleanClassic /t:PreparePackageClassic
 
 5. Copy the content of the `<SSH.NET checkout>/Build/target/nuget-<version>` folder to your host machine.
+
+### Build classic TFM support
+
+1. Switch to **master** branch on your host machine.
+2. Make sure you have no local changes.
+3. Pull any changes from **remote**.
+4. Start a **Developer Command Prompt for VS2019**.
+5. Navigate to the **Build** folder of the **SSH.NET** checkout directory.
+6. Execute the following command:
+
+> msbuild /p:ReleaseVersion=\<version\> /t:CleanModern /t:PreparePackageModern
