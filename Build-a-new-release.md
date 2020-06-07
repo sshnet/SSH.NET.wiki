@@ -30,12 +30,12 @@ For **SSH.NET** we're always building our releases from the **master** branch, h
 2. Switch to **master** branch.
 3. Make sure you have no local changes.
 4. Pull any changes from **remote**.
-2. Start a **Developer Command Prompt for VS2015**.
-3. Navigate to the **Build** folder of the **SSH.NET** checkout directory.
-4. Execute the following command:
+5. Start a **Developer Command Prompt for VS2015**.
+6. Navigate to the **Build** folder of the **SSH.NET** checkout directory.
+7. Execute the following command:
 
 > msbuild /p:ReleaseVersion=\<version\> /t:CleanClassic /t:PreparePackageClassic
 
-5. Copy the content of the `<SSH.NET checkout>/Build/target/nuget-<version>` folder to the following directory on your host machine:
+8. Copy the content of the `<SSH.NET checkout>/Build/target/nuget-<version>` folder to the following directory on your host machine:
 
 > \<SSH.NET checkout directory>\\build\\target\\nuget-\<version>
