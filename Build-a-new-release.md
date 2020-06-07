@@ -41,8 +41,15 @@ For **SSH.NET** we're always building our releases from the **master** branch, h
 6. Navigate to the **Build** folder of the **SSH.NET** checkout directory.
 7. Execute the following command:
 
-> msbuild /p:ReleaseVersion=\<version\> /t:CleanClassic /t:PreparePackageClassic
+>     msbuild /p:ReleaseVersion=<version> /t:CleanClassic /t:PreparePackageClassic
 
 8. Copy the content of the `<SSH.NET checkout>/Build/target/nuget-<version>` folder to the following directory on your host machine:
 
-> \<SSH.NET checkout directory>\\build\\target\\nuget-\<version>
+>     <SSH.NET checkout directory>\build\target\nuget-<version>
+
+### Package
+
+1. Set the **SHFBROOT** environment variable to the **Sandcastle Help File Builder** installation directory.
+
+   For example:
+>     set SHFBROOT=C:\Program Files (x86)\EWSoftware\Sandcastle Help File Builder
