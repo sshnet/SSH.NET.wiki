@@ -2,8 +2,8 @@
 
 Ensure the following software is installed:
 
-# [HTML Help Workshop](https://docs.microsoft.com/en-us/previous-versions/windows/desktop/htmlhelp/microsoft-html-help-downloads)
-# [Sandcastle Help File Builder](https://github.com/EWSoftware/SHFB/releases/)
+- [HTML Help Workshop 1.3](https://docs.microsoft.com/en-us/previous-versions/windows/desktop/htmlhelp/microsoft-html-help-downloads)
+- [Sandcastle Help File Builder](https://github.com/EWSoftware/SHFB/releases/)
 
 ### Prepare master branch
 
