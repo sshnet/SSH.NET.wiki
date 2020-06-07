@@ -27,7 +27,7 @@ For **SSH.NET** we're always building our releases from the **master** branch, h
 
 5. Copy the content of the `<SSH.NET checkout>/Build/target/nuget-<version>` folder to your host machine.
 
-### Build classic TFM support
+### Build modern TFM support
 
 1. Switch to **master** branch on your host machine.
 2. Make sure you have no local changes.
