@@ -23,6 +23,6 @@ For **SSH.NET** we're always building our releases from the **master** branch, h
 3. Navigate to the **Build** folder of the **SSH.NET** checkout directory.
 4. Execute the following command:
 
-> msbuild /p:ReleaseVersion=<version> /t:CleanClassic /t:PreparePackageClassic
+> msbuild /p:ReleaseVersion=\<version\> /t:CleanClassic /t:PreparePackageClassic
 
 5. Copy the content of the `<SSH.NET checkout>/Build/target/nuget-<version>` folder to your host machine.
