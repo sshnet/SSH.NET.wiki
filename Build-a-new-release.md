@@ -1,3 +1,10 @@
+### Prerequisites
+
+Ensure the following software is installed:
+
+# [HTML Help Workshop](https://docs.microsoft.com/en-us/previous-versions/windows/desktop/htmlhelp/microsoft-html-help-downloads)
+# [Sandcastle Help File Builder](https://github.com/EWSoftware/SHFB/releases/)
+
 ### Prepare master branch
 
 For **SSH.NET** we're always building our releases from the **master** branch, hence the following steps need to be taken to prepare this branch:
