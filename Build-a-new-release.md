@@ -49,7 +49,15 @@ For **SSH.NET** we're always building our releases from the **master** branch, h
 
 ### Package
 
-1. Set the **SHFBROOT** environment variable to the **Sandcastle Help File Builder** installation directory.
+Execute the following steps on your host machine:
+
+1. Start a **Developer Command Prompt for VS2019**.
+2. Navigate to the **Build** folder of the **SSH.NET** checkout directory.
+3. Set the **SHFBROOT** environment variable to the **Sandcastle Help File Builder** installation directory.
 
    For example:
 >     set SHFBROOT=C:\Program Files (x86)\EWSoftware\Sandcastle Help File Builder
+
+4. Execute the following command:
+
+> msbuild /p:ReleaseVersion=\<version\> /t:Package
