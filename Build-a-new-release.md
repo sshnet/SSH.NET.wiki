@@ -61,3 +61,7 @@ Execute the following steps on your host machine:
 4. Execute the following command:
 
 > msbuild /p:ReleaseVersion=\<version\> /t:Package
+
+5. Create a tag named after the version you're releasing.
+6. Push your changes (including tags).
+7. Update release with the newly created tag.
