@@ -64,4 +64,9 @@ Execute the following steps on your host machine:
 
 5. Create a tag named after the version you're releasing.
 6. Push your changes (including tags).
-7. Update release with the newly created tag.
+7. Update the release on GitHub with:
+* The newly created tag.
+* The binary distribution package.
+* The compiled HTML Help file
+8. Publish the GitHub release.
+9. Publish the NuGet package.
