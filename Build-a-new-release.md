@@ -13,7 +13,7 @@ For **SSH.NET** we're always building our releases from the **master** branch, h
 2. Switch to the **master** branch.
 3. Make sure you have no local changes.
 4. Pull any changes from **remote**.
-5. Update the following custom attributes in **src/Renci.SshNet/Properties**:
+5. Update the following custom attributes in **src/Renci.SshNet/Properties/CommonAssemblyInfo.cs**:
    * AssemblyCopyright
    * AssemblyVersion
    * AssemblyFileVersion
