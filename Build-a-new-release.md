@@ -73,7 +73,7 @@ For example:
 >     git push origin "2020.0.0-beta1"
 
 7. Update the release on GitHub with:
-* The newly created tag.
+* The newly created tag on **master**.
 * The binary distribution package.
 * The compiled HTML Help file
 8. Publish the GitHub release.
