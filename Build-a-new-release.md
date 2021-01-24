@@ -63,7 +63,15 @@ Execute the following steps on your host machine:
 > msbuild /p:ReleaseVersion=\<version\> /t:Package
 
 5. Create a tag named after the version you're releasing.
+
+For example:
+>     git tag -a "2020.0.0-beta1" -m "Release 2020.0.0 beta 1"
+
 6. Push your changes (including tags).
+
+For example:
+>     git push origin "2020.0.0-beta1"
+
 7. Update the release on GitHub with:
 * The newly created tag.
 * The binary distribution package.
