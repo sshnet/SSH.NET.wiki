@@ -53,7 +53,7 @@ The samples here are based on samples posted in [Durgaprasad Gorti's WebLog](htt
 
 **System.Net.Sockets**
 
-The **System.Net.Sockets** namespace has some tracing options, this is how you enable it.
+The **System.Net.Sockets** namespace has some tracing options, this is how you enable it:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
