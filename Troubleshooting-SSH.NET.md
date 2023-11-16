@@ -103,6 +103,6 @@ After you run your application, you can find trace.sshnet.log in your bin/Debug 
 
 ### Wireshark
 
-Wireshark is able to dissect initial connection packets, such as key exchange, before encryption happens. See https://wiki.wireshark.org/SSH.md and https://www.wireshark.org/docs/dfref/s/ssh.html for more information.
+Wireshark is able to dissect initial connection packets, such as key exchange, before encryption happens. Enter "ssh" as the display filter. See https://wiki.wireshark.org/SSH.md for more information.
 
 ![image](https://github.com/sshnet/SSH.NET/assets/5132141/72596ecd-6db4-4858-9b61-d4834f456baa)
