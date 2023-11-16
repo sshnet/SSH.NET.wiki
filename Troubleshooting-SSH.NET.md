@@ -4,17 +4,10 @@ Please ensure you are using the latest release of **SSH.NET**. If you are alread
 
 # Table of Contents
 
-1. How to narrow your problem down  
-  1. Frequently experienced SSH.NET exceptions  
-  1. System.Net.Socket exceptions  
-  1. NET TraceSource and TraceListeners  
-1. SSH server assisted troubleshooting  
-  1. Log files 
-  1. Debugging mode  
-    1. Debug level  
-    1. Foreground process  
-1. Unsupported remote systems
-  1. Watchguard Firewall 
+1. Frequently experienced SSH.NET exceptions  
+1. System.Net.Socket exceptions  
+1. NET TraceSource and TraceListeners  
+1. Wireshark
 
 ## How to narrow your problem down
 
@@ -45,44 +38,71 @@ If you get any of the following exception descriptions, it might be a problem on
 
 ### .NET TraceSource and TraceListeners
 
-**SSH.NET** contains some tracing functionality, but at the time of writing, this is very limited.  
+**SSH.NET** contains some tracing functionality via `System.Diagnostics`, but at the time of writing, this is very limited.  
 
-The XML samples here should be put in the application configuration file under the **configuration** -> **system.diagnostics** element.
+You need a debug build of the library:
 
-The samples here are based on samples posted in [Durgaprasad Gorti's WebLog](http://blogs.msdn.com/b/dgorti/) at [Using System.Net Tracing](http://blogs.msdn.com/b/dgorti/archive/2005/09/18/471003.aspx).
+```bash
+git clone https://github.com/sshnet/SSH.NET.git
 
-**System.Net.Sockets**
+cd SSH.NET
 
-The **System.Net.Sockets** namespace has some tracing options, this is how you enable it:
+dotnet build
+```
+
+In your project, remove any NuGet reference to SSH.NET and add a reference to Renci.SshNet.dll in `SSH.NET/src/Renci.SshNet/bin/Debug/{TARGET}/`. You may also need to reference SshNet.Security.Cryptography.dll which you can find in e.g. `SSH.NET/test/Renci.SshNet.IntegrationTests/bin/Debug/{TARGET}/`
+
+Configuration on .NET Core must be done programmatically, as follows:
+
+```c#
+using Renci.SshNet.Abstractions;
+
+Trace.AutoFlush = true;
+DiagnosticAbstraction.Source.Switch = new SourceSwitch("sourceSwitch", "Verbose");
+DiagnosticAbstraction.Source.Listeners.Remove("Default");
+DiagnosticAbstraction.Source.Listeners.Add(new TextWriterTraceListener("trace.sshnet.log"));
+```
+
+On .NET Framework it is possible to configure via app.config:
 
 ```xml
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <configuration>
     <system.diagnostics>
-        <trace autoflush="true" />
-            <sources>
-                <source name="System.Net.Sockets" maxdatasize="1024">
-                    <listeners>
-                        <add name="MyTraceFile"/>
-                    </listeners>
-                </source>
-                <source name="System.Net" maxdatasize="1024">
-                    <listeners>
-                        <add name="MyTraceFile"/>
-                    </listeners>
-                </source>
-            </sources>
-            <sharedListeners>
-                <add
-                  name="MyTraceFile"
-                  type="System.Diagnostics.TextWriterTraceListener"
-                  initializeData="SshNetTrace.log"
-                />
-            </sharedListeners>
-            <switches>
-                <add name="System.Net" value="Verbose" />
-                <add name="System.Net.Sockets" value="Info" />
-            </switches>
+        <trace autoflush="true"/>
+        <sources>
+            <source name="SshNet.Logging" switchValue="Verbose">
+                <listeners>
+                    <remove name="Default"/>
+                    <add name="SshNet.Logfile"
+                         type="System.Diagnostics.TextWriterTraceListener"
+                         initializeData="trace.sshnet.log" />
+                    <add name="console"
+                         type="System.Diagnostics.ConsoleTraceListener"  />
+                </listeners>
+            </source>
+            <!-- 
+            It is also possible to configure the built in network tracing, which can be helpful to see the data
+            passing through the sockets. See 
+            https://learn.microsoft.com/en-us/dotnet/framework/network-programming/how-to-configure-network-tracing
+            for more details.
+            -->
+            <source name="System.Net.Sockets" switchValue="Verbose">
+                <listeners>
+                    <add name="System.Net.Sockets.Logfile"
+                      type="System.Diagnostics.TextWriterTraceListener"
+                      initializeData="trace.system.net.sockets.log" />
+                </listeners>
+            </source>
+        </sources>
     </system.diagnostics>
 </configuration>
 ```
+
+After you run your application, you can find trace.sshnet.log in your bin/Debug folder.
+
+### Wireshark
+
+Wireshark is able to dissect initial connection packets, such as key exchange, before encryption happens. See https://wiki.wireshark.org/SSH.md and https://www.wireshark.org/docs/dfref/s/ssh.html for more information.
+
+![image](https://github.com/sshnet/SSH.NET/assets/5132141/72596ecd-6db4-4858-9b61-d4834f456baa)
