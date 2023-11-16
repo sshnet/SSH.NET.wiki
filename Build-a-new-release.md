@@ -31,22 +31,6 @@ For **SSH.NET** we're always building our releases from the **master** branch, h
 
 > msbuild /p:ReleaseVersion=\<version\> /t:CleanModern /t:PreparePackageModern
 
-### Build classic TFM support
-
-1. Launch VM containing necessary software for building the assemblies for classic target framework.
-2. Switch to **master** branch.
-3. Make sure you have no local changes.
-4. Pull any changes from **remote**.
-5. Start a **Developer Command Prompt for VS2015**.
-6. Navigate to the **Build** folder of the **SSH.NET** checkout directory.
-7. Execute the following command:
-
->     msbuild /p:ReleaseVersion=<version> /t:CleanClassic /t:PreparePackageClassic
-
-8. Copy the content of the `<SSH.NET checkout>/Build/target/nuget-<version>` folder to the following directory on your host machine:
-
->     <SSH.NET checkout directory>\build\target\nuget-<version>
-
 ### Package
 
 Execute the following steps on your host machine:
