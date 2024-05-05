@@ -50,7 +50,7 @@ cd SSH.NET
 dotnet build
 ```
 
-In your project, remove any NuGet reference to SSH.NET and add a reference to Renci.SshNet.dll in `SSH.NET/src/Renci.SshNet/bin/Debug/{TARGET}/`. You may also need to reference SshNet.Security.Cryptography.dll which you can find in e.g. `SSH.NET/test/Renci.SshNet.IntegrationTests/bin/Debug/{TARGET}/`
+In your project, remove any NuGet reference to SSH.NET and add a reference to Renci.SshNet.dll in `SSH.NET/src/Renci.SshNet/bin/Debug/{TARGET}/`.
 
 Configuration on .NET Core must be done programmatically, as follows:
 
