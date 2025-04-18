@@ -1,64 +1,54 @@
-### Prerequisites
 
-Ensure the following software is installed:
+One can use the Nerdbank.GitVersioning CLI tool to prepare the release, i.e. `dotnet tool install -g nbgv` then `nbgv prepare-release`
+but this creates an extra branch and merge commit that we don't really care about.
 
-- [HTML Help Workshop 1.3](https://docs.microsoft.com/en-us/previous-versions/windows/desktop/htmlhelp/microsoft-html-help-downloads)
-- [Sandcastle Help File Builder & Visual Studio Package](https://github.com/EWSoftware/SHFB/releases/)
+If one just wants 2 linear commits to bump the version (to stable and to the next prerelease) it is easier just to
+do it manually, i.e.
 
-### Prepare master branch
+```diff
 
-For **SSH.NET** we're always building our releases from the **master** branch, hence the following steps need to be taken to prepare this branch:
+    Set version to '2025.0.0'
 
-1. Ensure any commits, that are part of the scope of the release, are merged from the **develop** branch to the **master** branch.
-2. Switch to the **master** branch.
-3. Make sure you have no local changes.
-4. Pull any changes from **remote**.
-5. Update the following custom attributes in **src/Renci.SshNet/Properties/CommonAssemblyInfo.cs**:
-   * AssemblyCopyright
-   * AssemblyVersion
-   * AssemblyFileVersion
-   * AssemblyInformationalVersion
-6. Commit and push changes to **master** branch.
+diff --git a/version.json b/version.json
+index 53061a43..7cede5f8 100644
+--- a/version.json
++++ b/version.json
+@@ -1,6 +1,6 @@
+ {
+   "$schema": "https://raw.githubusercontent.com/dotnet/Nerdbank.GitVersioning/main/src/NerdBank.GitVersioning/version.schema.json",
+-  "version": "2025.0.0-prerelease.{height}",
++  "version": "2025.0.0",
+   "assemblyVersion": {
+     "precision": "revision"
+   },
+```
 
-### Build modern TFM support
+and
 
-1. Switch to **master** branch on your host machine.
-2. Make sure you have no local changes.
-3. Pull any changes from **remote**.
-4. Start a **Developer Command Prompt for VS2019**.
-5. Navigate to the **Build** folder of the **SSH.NET** checkout directory.
-6. Execute the following command:
+```diff
 
-> msbuild /p:ReleaseVersion=\<version\> /t:CleanModern /t:PreparePackageModern
+    Set version to '2025.0.1-prerelease.{height}'
 
-### Package
+diff --git a/version.json b/version.json
+index 4e5042af..a020f847 100644
+--- a/version.json
++++ b/version.json
+@@ -1,6 +1,6 @@
+ {
+   "$schema": "https://raw.githubusercontent.com/dotnet/Nerdbank.GitVersioning/main/src/NerdBank.GitVersioning/version.schema.json",
+-  "version": "2025.0.0",
++  "version": "2025.0.1-prerelease.{height}",
+   "assemblyVersion": {
+     "precision": "revision"
+   },
+```
 
-Execute the following steps on your host machine:
+Push these up to a PR and merge it with rebase-merge (not the usual squash-merge).
 
-1. Start a **Developer Command Prompt for VS2019**.
-2. Navigate to the **Build** folder of the **SSH.NET** checkout directory.
-3. Set the **SHFBROOT** environment variable to the **Sandcastle Help File Builder** installation directory.
+Create a GitHub Release targeting the first commit (the stable one). Name the release the same as the version e.g. '2025.0.0'
+so that NBGV sees the generated tag as a public release.
 
-   For example:
->     set SHFBROOT=C:\Program Files (x86)\EWSoftware\Sandcastle Help File Builder
+Optionally, generate an API diff using e.g. https://github.com/PublicApiGenerator/PublicApiGenerator + DiffPlex (+ some manual tuning)
+or https://github.com/dotnet/sdk/pull/46425 (not merged at the time of writing). Better instructions TBD once there is a better process...
 
-4. Execute the following command:
-
-> msbuild /p:ReleaseVersion=\<version\> /t:Package
-
-5. Create a tag named after the version you're releasing.
-
-For example:
->     git tag -a "2020.0.0-beta1" -m "Release 2020.0.0 beta 1"
-
-6. Push your changes (including tags).
-
-For example:
->     git push origin "2020.0.0-beta1"
-
-7. Update the release on GitHub with:
-* The newly created tag on **master**.
-* The binary distribution package.
-* The compiled HTML Help file
-8. Publish the GitHub release.
-9. Publish the NuGet package.
+Once published, wait for CI to build the nuget package and upload them to nuget.org. Run the Docs action.
